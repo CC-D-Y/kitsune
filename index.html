@@ -33,6 +33,7 @@
       --line-bot-ink: #f2f5fa;
       --line-footer: #151b26;
       --line-footer-border: #283243;
+      --line-hint-ink: #a8b4c7;
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
     }
 
@@ -60,6 +61,7 @@
       --line-bot-ink: #242424;
       --line-footer: #f5f6f8;
       --line-footer-border: #dde2e9;
+      --line-hint-ink: #526075;
       --shadow: 0 8px 24px rgba(93, 56, 32, 0.08);
     }
 
@@ -323,6 +325,7 @@
       border: 1px solid var(--code-border);
       border-radius: 8px;
       padding: 2px 8px;
+      margin: 1px 2px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
       font-weight: 700;
@@ -330,6 +333,15 @@
       vertical-align: baseline;
     }
     .code-pill:hover { border-color: var(--accent); background: var(--accent-soft); }
+    code.inline-tag {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--ink);
+    }
 
     /* LINE Simulator Card (Pills stuck directly above chat window) */
     .scene-strip {
@@ -429,7 +441,7 @@
     }
     .line-hint {
       font-size: 12.5px;
-      color: var(--muted);
+      color: var(--line-hint-ink);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -472,7 +484,9 @@
       border-radius: 16px;
       padding: 14px 16px;
     }
-    .launch-bar p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .launch-bar > div { min-width: 0; flex: 1 1 260px; }
+    .launch-title { font-size: 15px; font-weight: 800; line-height: 1.45; }
+    .launch-bar p { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
     .btn-accent {
       border: none;
       background: var(--accent);
@@ -524,12 +538,12 @@
       color: var(--accent-dark);
     }
     .shot-img {
-      width: 100%;
-      max-height: 470px;
-      object-fit: contain;
+      width: auto;
+      max-width: 100%;
+      max-height: 460px;
+      margin: 0 auto;
       border-radius: 16px;
       border: 1px solid var(--border);
-      background: #100c0a;
       cursor: zoom-in;
     }
     .shot-item h3 { margin: 2px 0 0; font-size: 15px; font-weight: 800; }
@@ -726,7 +740,7 @@
             <div class="num-dot">1</div>
             <div>
               <h3>平常安靜潛水，不亂插嘴</h3>
-              <p>大家聊天時不會搶話，只會默默記住最近對話脈絡；要找她時開頭打 <button type="button" class="code-pill" data-copy="芙璃 剛剛大家在聊什麼？">芙璃 ...</button> 或 <code>@芙璃一號</code>。</p>
+              <p>大家聊天時不會搶話，只會默默記住最近對話脈絡；要找她時開頭打 <button type="button" class="code-pill" data-copy="芙璃 剛剛大家在聊什麼？">芙璃 ...</button> 或 <code class="inline-tag">@芙璃一號</code>。</p>
             </div>
           </div>
           <div class="clean-row">
@@ -739,8 +753,8 @@
           <div class="clean-row">
             <div class="num-dot">3</div>
             <div>
-              <h3>開分帳自動帶入群友名單</h3>
-              <p>群組裡先講話、傳貼圖／語音／影片，或被 <code>@標記</code> 到的旅伴，打 <button type="button" class="code-pill" data-copy="芙璃 /帳本">芙璃 /帳本</button> 時會直接幫忙把名單帶進去。</p>
+              <h3>查資料、找動圖＆設單次提醒</h3>
+              <p>喊 <button type="button" class="code-pill" data-copy="芙璃 /s 最新新聞">芙璃 /s 關鍵字</button> 查資料、<button type="button" class="code-pill" data-copy="芙璃 /gif 柴犬">芙璃 /gif 柴犬</button> 找動圖，或說 <button type="button" class="code-pill" data-copy="芙璃 8點提醒大家集合">芙璃 8點提醒大家集合</button>（每人上限 3 筆）。</p>
             </div>
           </div>
         </div>
@@ -824,10 +838,10 @@
     <div id="panel-split" class="stack hidden">
       <section class="launch-bar">
         <div>
-          <strong>在 LINE 打 <button type="button" class="code-pill" data-copy="/帳本">/帳本</button> 就能打開專屬網頁</strong>
-          <p>也可以直接講「晚餐燒肉 2400 小明先付大家均分」，打 <button type="button" class="code-pill" data-copy="/結算">/結算</button> 看結果。</p>
+          <div class="launch-title">在 LINE 打 <button type="button" class="code-pill" data-copy="/帳本">/帳本</button>（群組喊 <button type="button" class="code-pill" data-copy="芙璃 /帳本">芙璃 /帳本</button>）開啟專屬網頁</div>
+          <p>群組裡先講話、傳貼圖／影音或被 <code class="inline-tag">@標記</code> 到的旅伴，開帳時會自動把名單帶進去；也能直接說「晚餐燒肉 2400 小明先付大家均分」或打 <button type="button" class="code-pill" data-copy="/結算">/結算</button> 看結果。</p>
         </div>
-        <button type="button" class="btn-accent" data-copy="芙璃 /帳本">複製指令：/帳本</button>
+        <button type="button" class="btn-accent" data-copy="芙璃 /帳本">複製：芙璃 /帳本</button>
       </section>
 
       <section class="block">
@@ -851,7 +865,7 @@
             <h3>多幣別、比例分攤一頁點完</h3>
             <ul>
               <li>支援台幣、日圓、韓元、泰銖、港幣、美金、歐元與自訂幣別匯率。</li>
-              <li>支援均分、指定金額與 <code>0.5 / 1.5</code> 小數份數。</li>
+              <li>支援均分、指定金額與 <code class="inline-tag">0.5 / 1.5</code> 小數份數。</li>
               <li>自建小群組（一車 / 二車 / 宵夜組），一鍵勾好分母。</li>
             </ul>
           </article>
@@ -886,8 +900,8 @@
         </div>
         <div class="feat-grid">
           <div class="feat-mini">
-            <h4>👥 自動探索群友＆一鍵補齊</h4>
-            <p>開帳自動帶入互動或被 <code>@標記</code> 到的群友並核對總人數；後來才發言的人在網頁「👥 成員」點「➕ 全部加入」或用逗號／換行一次就能補上。</p>
+            <h4>👥 未入列群友一鍵補齊</h4>
+            <p>若還有群友後來才發言或未入列，進網頁「👥 成員」即可點「➕ 全部加入」或用逗號／換行一次補名單（若未滿群內人數也會貼心提醒）。</p>
           </div>
           <div class="feat-mini">
             <h4>🧳 一個連結管多趟行程</h4>
