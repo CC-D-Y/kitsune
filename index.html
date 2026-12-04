@@ -653,6 +653,160 @@
       .cmd-row { flex-direction: column; align-items: flex-start; gap: 4px; }
       .cmd-txt { text-align: left; }
     }
+
+    /* Changelog Trigger Pill & Modal */
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ver-btn {
+      border: 1px solid rgba(243, 154, 99, 0.45);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .ver-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .ver-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .note-link {
+      border: none;
+      background: transparent;
+      color: var(--accent-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .cl-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 9, 8, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 110;
+    }
+    .cl-modal.open { display: flex; }
+    .cl-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: min(84vh, 700px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .cl-hd {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cl-hd h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    .cl-hd p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .cl-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+    .cl-body {
+      padding: 18px 20px 22px;
+      overflow-y: auto;
+      display: grid;
+      gap: 18px;
+    }
+    .cl-rel {
+      position: relative;
+      padding-left: 16px;
+      border-left: 2px solid var(--border);
+      display: grid;
+      gap: 8px;
+    }
+    .cl-rel::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .cl-rel.latest { border-left-color: var(--accent); }
+    .cl-rel.latest::before {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .cl-rel-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cl-ver { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .cl-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .cl-date { font-size: 12px; color: var(--muted); }
+    .cl-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .cl-list strong { color: var(--ink); }
+    .cl-jump {
+      width: fit-content;
+      margin-top: 2px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--accent-dark);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cl-jump:hover { border-color: var(--accent); background: var(--accent-soft); }
+    @media (max-width: 560px) {
+      .cl-modal { padding: 10px; align-items: flex-end; }
+      .cl-card { max-height: 86vh; border-radius: 20px 20px 14px 14px; }
+      .cl-hd, .cl-body { padding-left: 16px; padding-right: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -662,7 +816,10 @@
         <span class="brand-ic">🍊</span>
         <span>芙璃一號</span>
       </div>
-      <button type="button" id="theme-toggle" class="theme-btn">☀️ 淺色</button>
+      <div class="top-actions">
+        <button type="button" id="btn-changelog" class="ver-btn" data-open-changelog="1"><span class="ver-dot"></span>v0.8.0 更新</button>
+        <button type="button" id="theme-toggle" class="theme-btn">☀️ 淺色</button>
+      </div>
     </div>
   </header>
 
@@ -923,8 +1080,71 @@
       <span>🤫 群組被點名才會回</span>
       <span>⏳ 筆記匯出檔 5 分鐘限時下載</span>
       <span>🛡️ 各聊天室資料彼此獨立</span>
+      <button type="button" class="note-link" data-open-changelog="1">🆕 查看更新歷程 (v0.8.0)</button>
     </div>
   </main>
+
+  <div id="cl-modal" class="cl-modal" role="dialog" aria-modal="true" aria-labelledby="cl-title">
+    <div class="cl-card">
+      <div class="cl-hd">
+        <div>
+          <h2 id="cl-title">✨ 芙璃一號｜功能更新歷程</h2>
+          <p>只列出大家用得到的新功能與操作改良</p>
+        </div>
+        <button type="button" id="cl-close" class="cl-close" aria-label="關閉">×</button>
+      </div>
+      <div class="cl-body">
+        <article class="cl-rel latest">
+          <div class="cl-rel-head">
+            <span class="cl-ver">v0.8.0</span>
+            <span class="cl-tag">最新</span>
+            <span class="cl-date">2026-12-03</span>
+          </div>
+          <ul class="cl-list">
+            <li><strong>團體旅遊分帳網頁</strong>：打 <code class="inline-tag">/帳本</code> 開啟專屬手機頁，支援多幣別匯率記憶、<code class="inline-tag">0.5 / 1.5</code> 小數比例分攤、小群組快選、消費圓餅圖與 4 碼個人 PIN 保護。</li>
+            <li><strong>收款帳號＆我已轉帳通知</strong>：可填銀行帳號或 LINE Pay，一鍵發通知提醒對方確認收款或退回。</li>
+            <li><strong>群組自動探索名單</strong>：群內講話、貼圖、語音／影片或被 <code class="inline-tag">@標記</code> 到的潛水旅伴會自動帶入分帳，還支援網頁「➕ 全部加入」與逗號／換行一次補名單。</li>
+            <li><strong>單次提醒＆限時產檔</strong>：每人最多可設 3 筆單次提醒；也能請她整理筆記產出 5 分鐘限時下載／線上閱讀連結。</li>
+            <li><strong>全形斜線相容</strong>：手機打錯成全形 <code class="inline-tag">／帳本</code>、<code class="inline-tag">／help</code> 也能直接辨識，並推出這份手機版使用指南。</li>
+          </ul>
+          <button type="button" class="cl-jump" data-jump-tab="split">去看團體分帳教學 →</button>
+        </article>
+
+        <article class="cl-rel">
+          <div class="cl-rel-head">
+            <span class="cl-ver">v0.6.0 – v0.7.0</span>
+            <span class="cl-date">2026-12-02</span>
+          </div>
+          <ul class="cl-list">
+            <li><strong>看懂文件檔案</strong>：私訊傳 PDF、Word（.docx）、Excel（.xlsx）或 TXT 自動整理重點；群組傳完補打 <code class="inline-tag">芙璃 /read</code> 幫大家摘要。</li>
+            <li><strong>限時檔案預覽頁</strong>：筆記產出連結支援先在手機瀏覽器直接線上閱讀，不怕被聊天室預覽爬蟲扣光下載次數。</li>
+          </ul>
+        </article>
+
+        <article class="cl-rel">
+          <div class="cl-rel-head">
+            <span class="cl-ver">v0.5.0</span>
+            <span class="cl-date">2026-12-02</span>
+          </div>
+          <ul class="cl-list">
+            <li><strong>多人聊天群組不洗版模式</strong>：平常安靜潛水理解對話脈絡，只有開頭喊「芙璃 …」或 <code class="inline-tag">@芙璃一號</code> 才會回話。</li>
+            <li><strong>群組看圖 <code class="inline-tag">/see</code></strong>：大家傳的照片不會亂搶答，想解析菜單或圖片時再喊 <code class="inline-tag">芙璃 /see</code> 就好。</li>
+          </ul>
+        </article>
+
+        <article class="cl-rel">
+          <div class="cl-rel-head">
+            <span class="cl-ver">v0.1.0 – v0.4.0</span>
+            <span class="cl-date">2026-12-01 – 12-02</span>
+          </div>
+          <ul class="cl-list">
+            <li><strong>搜尋圖片＆會動的 GIF</strong>：口語說「找一張柴犬圖」或用 <code class="inline-tag">/img</code>、<code class="inline-tag">/gif</code> 直接在 LINE 傳圖卡與動畫。</li>
+            <li><strong>即時查新聞天氣＆看圖翻譯</strong>：直接發問或用 <code class="inline-tag">/s 關鍵字</code> 找最新資訊（<code class="inline-tag">/source</code> 看原文網址），傳照片截圖也能辨識翻譯，全程輸出繁體中文。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast">已複製！</div>
 
@@ -1122,6 +1342,28 @@
     themeBtn.addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
       applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    // Changelog modal
+    const clModal = document.getElementById("cl-modal");
+    function openChangelog() { clModal.classList.add("open"); }
+    function closeChangelog() { clModal.classList.remove("open"); }
+    document.querySelectorAll("[data-open-changelog]").forEach((el) => {
+      el.addEventListener("click", openChangelog);
+    });
+    document.getElementById("cl-close").addEventListener("click", closeChangelog);
+    clModal.addEventListener("click", (e) => { if (e.target === clModal) closeChangelog(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeChangelog();
+    });
+    document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-jump-tab");
+        closeChangelog();
+        setMainTab(target);
+        try { history.replaceState(null, "", "#" + target); } catch (e) {}
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     });
   </script>
 </body>
