@@ -817,7 +817,7 @@
         <span>芙璃一號</span>
       </div>
       <div class="top-actions">
-        <button type="button" id="btn-changelog" class="ver-btn" data-open-changelog="1"><span class="ver-dot"></span>v0.10.0 更新</button>
+        <button type="button" id="btn-changelog" class="ver-btn" data-open-changelog="1"><span class="ver-dot"></span>v0.10.1 更新</button>
         <button type="button" id="theme-toggle" class="theme-btn">☀️ 淺色</button>
       </div>
     </div>
@@ -996,8 +996,8 @@
     <div id="panel-split" class="stack hidden">
       <section class="launch-bar">
         <div>
-          <div class="launch-title">在 LINE 打 <button type="button" class="code-pill" data-copy="/帳本">/帳本</button>（群組喊 <button type="button" class="code-pill" data-copy="芙璃 /帳本">芙璃 /帳本</button>）開啟專屬網頁</div>
-          <p>群組裡先講話、傳貼圖／影音或被 <code class="inline-tag">@標記</code> 到的旅伴，開帳時會自動把名單帶進去；也能直接說「晚餐燒肉 2400 小明先付大家均分」或打 <button type="button" class="code-pill" data-copy="/結算">/結算</button> 看結果。</p>
+          <div class="launch-title">在 LINE 打 <button type="button" class="code-pill" data-copy="/帳本">/帳本</button>（或 <button type="button" class="code-pill" data-copy="/開新帳本 沖繩行">/開新帳本 名稱</button>）開啟專屬卡片</div>
+          <p>群組卡片直接點「<strong>✋ 我要加入分帳名單</strong>」免說話零洗版自動登記名字，再點「<strong>📒 開啟分帳網頁</strong>」就能記帳；也能直接喊「芙璃 晚餐燒肉 2400 我先付 均分」或打 <button type="button" class="code-pill" data-copy="/結算">/結算</button> 看結果。</p>
         </div>
         <button type="button" class="btn-accent" data-copy="芙璃 /帳本">複製：芙璃 /帳本</button>
       </section>
@@ -1058,16 +1058,16 @@
         </div>
         <div class="feat-grid">
           <div class="feat-mini">
-            <h4>👥 未入列群友一鍵補齊</h4>
-            <p>若還有群友後來才發言或未入列，進網頁「👥 成員」即可點「➕ 全部加入」或用逗號／換行一次補名單（若未滿群內人數也會貼心提醒）。</p>
+            <h4>✋ 一鍵加入名單（零洗版防分身）</h4>
+            <p>群友點卡片上的「✋ 我要加入分帳名單」，不發話就會自動抓 LINE 名字進帳本；就算之後在網頁改了暱稱也不會重複長分身，進網頁「👥 成員」也能一鍵補齊名單。</p>
           </div>
           <div class="feat-mini">
             <h4>🧳 一個連結管多趟行程</h4>
-            <p>傳 <button type="button" class="code-pill" data-copy="/開新帳本 東京五日遊">/開新帳本</button> 或在網頁新增行程，可沿用原成員名單。</p>
+            <p>傳 <button type="button" class="code-pill" data-copy="/開新帳本 東京五日遊">/開新帳本</button>（打 <code class="inline-tag">/新開帳本</code> 也通）或在網頁新增行程，可沿用原成員名單。</p>
           </div>
           <div class="feat-mini">
-            <h4>🔒 PIN 鎖＆防誤刪</h4>
-            <p>可幫自己設 4 碼 PIN 保護確認按鈕；誤刪帳目都能從記錄還原。</p>
+            <h4>🔒 PIN 鎖＆防誤刪／防連點</h4>
+            <p>可幫自己設 4 碼 PIN 保護操作身分（忘記可請管理員解鎖）；記帳按鈕內建防連點重複送出，誤刪帳目都能從異動紀錄還原。</p>
           </div>
           <div class="feat-mini">
             <h4>📊 匯出報表＆雲端 24/7</h4>
@@ -1081,7 +1081,7 @@
       <span>🤫 群組被點名才會回</span>
       <span>☁️ 分帳網頁 24/7 雲端運作</span>
       <span>🛡️ 各聊天室資料彼此獨立</span>
-      <button type="button" class="note-link" data-open-changelog="1">🆕 查看更新歷程 (v0.10.0)</button>
+      <button type="button" class="note-link" data-open-changelog="1">🆕 查看更新歷程 (v0.10.1)</button>
     </div>
   </main>
 
@@ -1097,8 +1097,21 @@
       <div class="cl-body">
         <article class="cl-rel latest">
           <div class="cl-rel-head">
-            <span class="cl-ver">v0.10.0</span>
+            <span class="cl-ver">v0.10.1</span>
             <span class="cl-tag">最新</span>
+            <span class="cl-date">2026-12-07</span>
+          </div>
+          <ul class="cl-list">
+            <li><strong>LINE 質感 Flex 卡片（<code class="inline-tag">/帳本</code> ＆ <code class="inline-tag">/help</code>）</strong>：分帳與使用說明全面升級為精簡卡片排版，直接顯示帳本名稱、成員數與總花費，告別冗長文字與斷行網址。</li>
+            <li><strong>群組「✋ 我要加入分帳名單」零洗版報到</strong>：潛水群友不用發話，點一下卡片按鈕即可在背景自動抓 LINE 名稱進帳本，並內建 5 分鐘冷卻與改名追蹤防分身。</li>
+            <li><strong>記帳防呆大升級</strong>：網頁新增按鈕防連點重複記帳與 1 兆精度上限；LINE 語音／文字記帳「均分」強制依帳本全體成員計算並直出精確明細，不怕漏人或算錯。</li>
+          </ul>
+          <button type="button" class="cl-jump" data-jump-tab="split">看團體分帳最新玩法 →</button>
+        </article>
+
+        <article class="cl-rel">
+          <div class="cl-rel-head">
+            <span class="cl-ver">v0.10.0</span>
             <span class="cl-date">2026-12-07</span>
           </div>
           <ul class="cl-list">
