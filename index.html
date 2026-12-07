@@ -817,7 +817,7 @@
         <span>芙璃一號</span>
       </div>
       <div class="top-actions">
-        <button type="button" id="btn-changelog" class="ver-btn" data-open-changelog="1"><span class="ver-dot"></span>v0.9.0 更新</button>
+        <button type="button" id="btn-changelog" class="ver-btn" data-open-changelog="1"><span class="ver-dot"></span>v0.10.0 更新</button>
         <button type="button" id="theme-toggle" class="theme-btn">☀️ 淺色</button>
       </div>
     </div>
@@ -927,6 +927,7 @@
 
         <div class="scene-strip">
           <button type="button" class="scene-pill active" data-scene="search">🌤️ 查天氣新聞</button>
+          <button type="button" class="scene-pill" data-scene="stock">📈 查台股大盤</button>
           <button type="button" class="scene-pill" data-scene="media">🖼️ 找圖＆GIF</button>
           <button type="button" class="scene-pill" data-scene="vision">👀 看圖＆讀檔</button>
           <button type="button" class="scene-pill" data-scene="reminder">⏰ 提醒＆產檔</button>
@@ -1005,7 +1006,7 @@
         <div class="block-head">
           <div>
             <h2 class="block-title">三步驟實機操作畫面</h2>
-            <p class="block-sub">朋友免裝 App，點開連結就能一起記（點擊截圖可放大）</p>
+            <p class="block-sub">24/7 雲端運作、免裝 App，點開連結隨時一起記（點擊截圖可放大）</p>
           </div>
         </div>
 
@@ -1069,8 +1070,8 @@
             <p>可幫自己設 4 碼 PIN 保護確認按鈕；誤刪帳目都能從記錄還原。</p>
           </div>
           <div class="feat-mini">
-            <h4>📊 匯出報表備份</h4>
-            <p>結算頁可一鍵匯出 Excel 相容 CSV 報表或 JSON 完整備份。</p>
+            <h4>📊 匯出報表＆雲端 24/7</h4>
+            <p>分帳網頁已上雲端全天候運作，電腦關機也能隨時記帳，並可一鍵匯出 Excel CSV 或 JSON 備份。</p>
           </div>
         </div>
       </section>
@@ -1078,9 +1079,9 @@
 
     <div class="note-strip">
       <span>🤫 群組被點名才會回</span>
-      <span>⏳ 筆記匯出檔 5 分鐘限時下載</span>
+      <span>☁️ 分帳網頁 24/7 雲端運作</span>
       <span>🛡️ 各聊天室資料彼此獨立</span>
-      <button type="button" class="note-link" data-open-changelog="1">🆕 查看更新歷程 (v0.9.0)</button>
+      <button type="button" class="note-link" data-open-changelog="1">🆕 查看更新歷程 (v0.10.0)</button>
     </div>
   </main>
 
@@ -1096,8 +1097,21 @@
       <div class="cl-body">
         <article class="cl-rel latest">
           <div class="cl-rel-head">
-            <span class="cl-ver">v0.9.0</span>
+            <span class="cl-ver">v0.10.0</span>
             <span class="cl-tag">最新</span>
+            <span class="cl-date">2026-12-07</span>
+          </div>
+          <ul class="cl-list">
+            <li><strong>24/7 雲端團體分帳（Cloudflare Workers + D1）</strong>：分帳網頁已升級至雲端全天候運作，就算主辦人電腦關機也能隨時打開連結記帳、結算與匯出報表；舊書籤連結會自動轉址至雲端版。</li>
+            <li><strong>台股即時／歷史收盤價＆大盤走勢</strong>：免記指令，直接打字問上市／上櫃個股（支援中文股名與代號、一次最多 20 檔）、指定歷史日期（自動換算民國年如 <code class="inline-tag">115.12.07</code>）或「今天大盤／近一週走勢」，秒回真實數據與漲跌幅。</li>
+            <li><strong>長對話更流暢＆提醒紀錄完整保留</strong>：長對話自動背景整理重點摘要不卡頓；定時提醒送出後永久保留紀錄，並於 Discord 新增 <code class="inline-tag">/source</code> 等原生斜線指令。</li>
+          </ul>
+          <button type="button" class="cl-jump" data-jump-tab="chat">看台股查詢對話示範 →</button>
+        </article>
+
+        <article class="cl-rel">
+          <div class="cl-rel-head">
+            <span class="cl-ver">v0.9.0</span>
             <span class="cl-date">2026-12-07</span>
           </div>
           <ul class="cl-list">
@@ -1176,6 +1190,14 @@
         messages: [
           { who: "u", text: "今天台北天氣如何？週末會下雨嗎" },
           { who: "b", text: "☀️ 今天白天多雲時晴約 22–26°C，週末東北風增強，山區與東側可能有短暫陣雨，建議帶折疊傘！\n（想看來源網址傳 /source）" }
+        ]
+      },
+      stock: {
+        tag: "台股＆大盤 · 免記指令直接問",
+        prompt: "請告知 115.12.07 台積電、4958、3081 收盤價跟今天大盤",
+        messages: [
+          { who: "u", text: "請告知 115.12.07 台積電、4958、3081 收盤價跟今天大盤" },
+          { who: "b", text: "📈 台股收盤價（2026-12-07 週一）：\n• 台灣加權指數：38,886.28（-5.07%）\n• 4958 臻鼎-KY（上市）：366.00\n• 3081 聯亞（上櫃）：1,505.00\n💡 也支援查歷史日期與「近一週走勢」喔！" }
         ]
       },
       media: {
